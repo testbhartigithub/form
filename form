@@ -1,0 +1,95 @@
+import React from 'react';
+import { useState } from 'react'
+
+function App() {
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    air: "",
+    website: "",
+    link: ""
+  });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const row3Style = {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr 1fr",
+    gap: "15px"
+  };
+
+  const inputStyle = {
+    width: "100%",
+    padding: "10px",
+    border: "1px solid #ccc",
+    borderRadius: "6px"
+  };
+
+  const labelStyle = {
+    fontWeight: 600,
+    marginBottom: "5px",
+    display: "block"
+  };
+  const inputContainer = {
+    marginLeft: "30px"
+  };
+  const heading={
+    fontSize:'50px',
+    color:"green",
+    marginBottom:'20px'
+  }
+
+  return (
+    <form >
+      <div style={heading}>Get In Touch</div>
+      <div style={row3Style}>
+        <div >
+          <label style={labelStyle}> Enter Your Name</label>
+          <input name="name" value={form.name} placeholder="Your Name" style={inputStyle} />
+        </div>
+        <div style={inputContainer}>
+          <label style={labelStyle}> Enter Your Email</label>
+          <input name="email"
+          placeholder=" Your email"value={form.email} style={inputStyle} />
+        </div>
+      </div>
+
+ 
+      <div style={{ marginTop: "15px" }}>
+        <label style={labelStyle}> Your Website</label>
+        <input name="website" value={form.website} 
+        placeholder=" http://" style={inputStyle} />
+      </div>
+      <div style={{ marginTop: "15px" }}>
+        <label style={labelStyle}>Your Message</label>
+        <input name="link" value={form.link}
+        placeholder="Any Message" style={inputStyle} />
+      </div>
+
+      <button
+        type="submit"
+        style={{
+          marginTop: "20px",
+          padding: "10px 25px",
+          backgroundColor: "black",
+          color: "white",
+          border: "none",
+          borderRadius: "6px",
+          fontSize: "16px",
+          cursor: "pointer",
+          display: "block",
+          marginLeft: "auto",
+          marginRight: "auto"
+        }}
+      >
+        Submit
+      </button>
+
+    </form>
+  );
+
+}
+
+export default App
